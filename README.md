@@ -210,7 +210,7 @@ The landing page and dashboard work their numbers out from that same run at buil
 - the Xero and QuickBooks mappers;
 - the Stripe signature check against the official library.
 
-### Playwright: 36 passing locally, live result below
+### Playwright: 36 passing locally and 36 passing live
 
 Two projects, desktop Chrome at 1440×900 and Pixel 7, each running 18 tests:
 - every public page loads with one h1, has no sideways scroll, has 44px tap targets and has no WCAG 2.2 AA violations (axe-core);
@@ -221,11 +221,25 @@ Two projects, desktop Chrome at 1440×900 and Pixel 7, each running 18 tests:
 - the CSV import;
 - every API endpoint refusing without its keys.
 
-LIVE_PLAYWRIGHT
+Live run: `BASE_URL=https://billhook-invoice-chaser.vercel.app pnpm test:e2e`, 36 passed on 24 December 2026.
 
-### Lighthouse
+### Lighthouse (mobile, live site, 24 December 2026)
 
-LIGHTHOUSE
+| Page | Performance | Accessibility | Best practices | SEO |
+| --- | --- | --- | --- | --- |
+| / | 100 | 100 | 100 | 100 |
+| /demo | 97 | 100 | 100 | 100 |
+| /invoices | 96 | 100 | 100 | 100 |
+| /outbox | 96 | 100 | 100 | 100 |
+| /ladder | 97 | 100 | 100 | 100 |
+| /import | 95 | 100 | 100 | 100 |
+| /dashboard | 97 | 100 | 100 | 100 |
+| /calculator | 100 | 100 | 100 | 100 |
+| /how-it-works | 100 | 100 | 100 | 100 |
+
+Lighthouse 13.7.0, mobile emulation with default throttling.
+- LCP was 1.3 to 1.4 s and CLS was 0 on every page.
+- The app pages lose a few points to total blocking time (190 to 240 ms): the eight-week sample history is replayed in the browser on first load.
 
 ## Name check
 
