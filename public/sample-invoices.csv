@@ -1,0 +1,17 @@
+InvoiceNumber,ContactName,Customer Type,Attention,EmailAddress,InvoiceDate,DueDate,Total,InvoiceAmountPaid,Currency,Reference,Description
+INV-3001,Glenview Gallery,business,Moira,accounts.glenviewgallery@example.com,20/01/2027,19/02/2027,"£2,460.00",0.00,GBP,GG-114,Hanging rail and plinths
+INV-3002,Glenview Gallery,business,Moira,accounts.glenviewgallery@example.com,05/02/2027,07/03/2027,"£780.00",0.00,GBP,GG-121,Plinth repairs
+INV-3003,Tolbooth Barbers,business,Dougie,tolboothbarbers@example.com,28/01/2027,27/02/2027,"£1,150.00",500.00,GBP,,Mirror stations and shelving
+INV-3004,Kelburn Dance Studio,b2b,Erin,admin.kelburndance@example.com,2027-02-01,2027-03-03,3890.50,0,GBP,KDS-7,Sprung floor edging and benches
+INV-3005,Mr Ian Strachan,homeowner,Ian,ian.strachan@example.com,2027-02-10,2027-02-24,1640,0,GBP,,Staircase spindles and handrail
+INV-3006,Wellpark Optics,business,Anya,wellparkoptics@example.com,14/01/2027,13/02/2027,"£960.00",960.00,GBP,,Display shelf refit
+INV-3006,Wellpark Optics,business,Anya,wellparkoptics@example.com,14/01/2027,13/02/2027,"£960.00",960.00,GBP,,Line 2: fixings
+INV-3007,Queen's Cross Kitchen,business,Raj,qxkitchen@example.com,03/02/2027,05/03/2027,"£2,215.00",0.00,GBP,QXK-31,Booth seating
+INV-3008,Hazel Grant,,Hazel,hazel.grant@example.com,12/02/2027,26/02/2027,"£890.00",0.00,GBP,,Bookcase alcoves
+INV-3009,Bellahouston Bikes,business,Sam,sam.bikes@workshop.test,22/01/2027,21/02/2027,"£1,320.00",0.00,GBP,,Workshop benches
+INV-3010,Morven Florists,business,Kay,morvenflorists@example.com,31/02/2027,02/03/2027,"£455.00",0.00,GBP,,Counter flap
+INV-3011,Crosshill Tiles,business,Neil,crosshilltiles@example.com,19/01/2027,18/02/2027,"€1,800.00",0.00,EUR,,Showroom display boards
+INV-3012,Dalmarnock Brewing,business,,dalmarnockbrewing@example.com,25/01/2027,24/02/2027,,0.00,GBP,,Taproom bar top
+INV-3013,Partick Pet Supplies,trade,Lewis,partickpets@example.com,08/02/2027,10/03/2027,"£605.00",0.00,GBP,PPS-2,Shelving bays
+INV-3014,,business,,orphan@example.com,08/02/2027,10/03/2027,"£300.00",0.00,GBP,,No customer on this row
+INV-3015,Anniesland Yoga,business,Beth,anniesland.yoga@example.com,11/02/2027,13/03/2027,"£1,075.00",0.00,GBP,,Storage cubbies and bench

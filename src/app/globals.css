@@ -1,0 +1,101 @@
+/* Blueprint ships unlayered CSS. Layering it between Tailwind's base and utilities means utilities still win. */
+@layer theme, base, blueprint, components, utilities;
+
+@import "tailwindcss";
+@import "@blueprintjs/core/lib/css/blueprint.css" layer(blueprint);
+
+@theme {
+  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-zilla), ui-serif, Georgia, serif;
+  --font-mono: var(--font-overpass-mono), ui-monospace, monospace;
+
+  --color-ink: #1d2521;
+  --color-ink-2: #46524c;
+  --color-paper: #f5f1e8;
+  --color-card: #fffdf8;
+  --color-rule: #ddd5c4;
+  --color-hazel: #7b4a1f;
+  --color-hazel-dark: #5e3815;
+  --color-hazel-soft: #f1e4d3;
+  --color-moss: #2b6a4d;
+  --color-moss-soft: #e2efe6;
+  --color-brick: #a3311f;
+  --color-brick-soft: #f8e3df;
+  --color-ochre: #8a5a00;
+  --color-ochre-soft: #fbeccb;
+  --color-notch: #c9a46a;
+}
+
+/* Blueprint's own variables: the palette and type come from here, so every component follows. */
+:root {
+  --bp-typography-family-default: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --bp-typography-family-mono: var(--font-overpass-mono), ui-monospace, monospace;
+  --bp-typography-color-default-rest: #1d2521;
+  --bp-typography-color-muted-rest: #46524c;
+  --bp-intent-primary-rest: #7b4a1f;
+  --bp-intent-primary-hover: #663c17;
+  --bp-intent-primary-active: #5e3815;
+  /* "foreground" is the text colour on a solid intent fill, so it stays Blueprint's white. */
+  --bp-intent-primary-foreground: #ffffff;
+  --bp-intent-success-rest: #2b6a4d;
+  --bp-intent-success-hover: #22573f;
+  --bp-intent-success-active: #1c4a35;
+  --bp-intent-danger-rest: #a3311f;
+  --bp-intent-danger-hover: #8c2819;
+  --bp-intent-danger-active: #7a2215;
+  --bp-emphasis-focus-color: #7b4a1f;
+}
+
+@layer base {
+  html { background: var(--color-paper); color-scheme: light; }
+  body { background: var(--color-paper); }
+}
+
+@layer components {
+  body { font-size: 16px; line-height: 1.55; color: var(--color-ink); font-family: var(--font-sans); }
+  h1, h2, h3, .display { font-family: var(--font-display); letter-spacing: -0.01em; color: var(--color-ink); }
+  .num { font-variant-numeric: tabular-nums; }
+  .wrap { width: 100%; max-width: 72rem; margin-inline: auto; padding-inline: 1rem; }
+  @media (min-width: 640px) { .wrap { padding-inline: 1.5rem; } }
+
+  /* Tap targets: Blueprint's controls are 30px by default and 40px large. Every one is at least 44px here. */
+  .bp6-button, .bp6-input, .bp6-html-select select, .bp6-tab, a.bp6-menu-item, .bp6-control-group > * { min-height: 44px; }
+  .bp6-button { font-size: 15px; }
+  .bp6-input { font-size: 16px; }
+  .bp6-html-select select { font-size: 16px; }
+  .bp6-file-input, .bp6-file-input.bp6-large, .bp6-file-input input { height: 44px; }
+  .bp6-file-input .bp6-file-upload-input { height: 44px; line-height: 44px; }
+  .bp6-control.bp6-checkbox, .bp6-control.bp6-switch, .bp6-control.bp6-radio { min-height: 44px; display: flex; align-items: center; margin-bottom: 0; }
+  .bp6-tab-list { flex-wrap: wrap; }
+  .bp6-card { background: var(--color-card); }
+  .bp6-html-table th { color: var(--color-ink-2); font-weight: 600; }
+  .bp6-html-table td, .bp6-html-table th { vertical-align: middle; }
+  .bp6-tag { font-size: 13px; }
+  .bp6-callout { font-size: 15px; }
+  .bp6-form-group label.bp6-label { font-weight: 600; color: var(--color-ink); }
+  .bp6-form-helper-text { color: var(--color-ink-2); font-size: 13.5px; }
+
+  /* Text links inside running text are underlined; buttons and nav aren't. */
+  main :is(p, li, td, dd, summary, .bp6-callout) a:not(.bp6-button):not([data-btn]), .site-foot a { text-decoration: underline; text-underline-offset: 3px; color: var(--color-hazel-dark); }
+  main :is(p, li, td, dd) a:not(.bp6-button):hover { color: var(--color-ink); }
+
+  .mail { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 15px; line-height: 1.6; }
+  /* Grid items default to min-width:auto, which lets a wide table widen the whole column past the screen. */
+  .grid > * { min-width: 0; }
+  .scroll-x { position: relative; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .scroll-x:focus-visible { outline: 2px solid var(--color-hazel); outline-offset: 2px; }
+
+  @media (max-width: 639px) {
+    .bp6-html-table td, .bp6-html-table th { padding: 8px 6px !important; }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}
+
+@layer components {
+  .clock-btn.bp6-button { color: var(--color-paper) !important; border-color: rgb(245 241 232 / 0.55) !important; background: transparent; }
+  .clock-btn.bp6-button:hover:not(:disabled) { background: rgb(245 241 232 / 0.12); }
+  .clock-btn.bp6-button:disabled { color: rgb(245 241 232 / 0.55) !important; }
+}
